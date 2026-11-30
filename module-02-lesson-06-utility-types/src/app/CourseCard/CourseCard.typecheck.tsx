@@ -1,5 +1,5 @@
 import CourseCard from './CourseCard'
-import type { Course } from '../course.types'
+import type { Course, CourseEdit } from '../course.types'
 
 const course: Course = {
   id: 'sample-react',
@@ -13,8 +13,8 @@ const onSelect = (id: string): void => {
   console.log(id)
 }
 
-const onSave = (updatedCourse: Course): void => {
-  console.log('Course was updated with', updatedCourse)
+const onSave = (id: Course['id'], edit: CourseEdit): void => {
+  console.log(`Course ${id} was updated with`, edit)
 }
 
 // Проверяется TypeScript, но не подключается к интерфейсу.

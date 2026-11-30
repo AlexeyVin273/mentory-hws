@@ -1,11 +1,11 @@
 import type { ChangeEvent, FormEvent } from 'react'
 import { useId, useState } from "react";
-import type { Course } from "@/app/course.types";
+import type { Course, CourseEdit } from "@/app/course.types";
 import styles from './EditForm.module.css'
 
 type EditFormProps = {
   course: Course
-  onSave: (course: Course) => void
+  onSave: (id: Course['id'], edit: CourseEdit) => void
 }
 
 const EditForm = ({ course, onSave }: EditFormProps) => {
@@ -47,13 +47,10 @@ const EditForm = ({ course, onSave }: EditFormProps) => {
     }
 
     if (!hasError) {
-      const newCourse = {
-        ...course,
+      onSave(course.id, {
         title,
         seats: seatsNumber
-      }
-
-      onSave(newCourse)
+      })
     }
   }
 

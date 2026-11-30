@@ -1,4 +1,4 @@
-import type { Course } from '../course.types'
+import type { Course, CourseEdit } from '../course.types'
 import EditForm from './EditForm/EditForm'
 import styles from './CourseCard.module.css'
 
@@ -6,7 +6,7 @@ type CourseCardProps = {
   course: Course
   isSelected: boolean
   onSelect: (id: string) => void
-  onSave: (course: Course) => void
+  onSave: (id: Course['id'], edit: CourseEdit) => void
 }
 
 export default function CourseCard({ course, isSelected, onSelect, onSave }: CourseCardProps) {

@@ -5,3 +5,7 @@ export type Course = {
   seats: number
   version: number
 }
+
+export type CoursePreview = Pick<Course, 'id' | 'title' | 'category' | 'seats'>
+
+export type CourseEdit = Partial<Pick<Course, 'title' | 'seats'>>
