@@ -1,0 +1,8 @@
+﻿.courseCard { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: #fff; border: 1px solid #dce3ed; border-radius: 16px; box-shadow: 0 4px 16px #172b4d05; }
+.courseCard[data-selected='true'] { border-color: #2563eb; box-shadow: 0 0 0 2px #2563eb18; }
+.courseCard h4 { margin: 0; font-size: 17px; line-height: 1.45; }
+.courseCard p { margin: 0; color: #526176; font-size: 13px; }
+.courseCard button { margin-top: 6px; padding: 11px 16px; border: 1px solid #2563eb; border-radius: 9px; background: #2563eb; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.courseCard button:hover { background: #1d4ed8; }
+.courseCard button[aria-pressed='true'] { background: #eff6ff; color: #1d4ed8; }
+.courseCard button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }

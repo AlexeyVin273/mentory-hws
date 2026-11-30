@@ -1,0 +1,6 @@
+﻿.coursesBoard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.category { min-width: 0; }
+.categoryHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 0 4px; }
+.categoryHeader h3 { margin: 0; color: #475569; font-size: 14px; }
+.cards { display: grid; gap: 14px; }
+@media (max-width: 760px) { .coursesBoard { grid-template-columns: 1fr; gap: 24px; } }

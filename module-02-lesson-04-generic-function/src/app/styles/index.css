@@ -1,0 +1,21 @@
+﻿* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #17243b; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.5; }
+.page { max-width: 1120px; margin: 0 auto; padding: 48px 28px 64px; }
+.pageHeader { margin-bottom: 36px; }
+.eyebrow { margin: 0 0 10px; color: #2563eb; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(25px, 4vw, 36px); line-height: 1.2; letter-spacing: -.035em; }
+.subtitle { margin: 14px 0 0; color: #64748b; }
+.sectionTitle { margin: 0 0 20px; font-size: 20px; letter-spacing: -.02em; }
+.count { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 8px; background: #e8edf5; color: #526176; font-size: 12px; font-weight: 600; }
+.applications { margin-top: 40px; padding-top: 28px; border-top: 1px solid #dce3ed; }
+.applicationGroups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.applicationGroup { padding: 20px; border: 1px solid #dce3ed; border-radius: 16px; background: #fff; }
+.applicationHeader { display: flex; align-items: center; justify-content: space-between; }
+.statusBadge { margin: 0; padding: 4px 10px; border-radius: 6px; background: #edf2f7; color: #475569; font-size: 12px; }
+.statusBadge[data-status='new'] { background: #eff6ff; color: #1d4ed8; }
+.statusBadge[data-status='approved'] { background: #ecfdf5; color: #047857; }
+.statusBadge[data-status='rejected'] { background: #fff1f2; color: #be123c; }
+.applicationList { margin: 16px 0 0; padding: 0; list-style: none; }
+.applicationList li { padding: 10px 0; color: #526176; font-size: 14px; }
+.applicationList li + li { border-top: 1px solid #edf1f6; }
+@media (max-width: 760px) { .page { padding: 28px 18px 40px; } .applicationGroups { grid-template-columns: 1fr; } }
