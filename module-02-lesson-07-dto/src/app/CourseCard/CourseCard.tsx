@@ -11,9 +11,17 @@ export default function CourseCard({ course, isSelected, onSelect }: CourseCardP
   return (
     <div className={styles.courseCard}>
       <h3>{course.title}</h3>
-      <p>Категория: {course.category}</p>
-      <p>Свободных мест: {course.seats}</p>
-      <button type="button" aria-pressed={isSelected} onClick={() => onSelect(course.id)}>
+      {
+        course.available
+          ? <>
+              <p>Курс доступен для заказа</p>
+              <p>Свободных мест: {course.seats}</p>
+            </>
+          : <p>
+              Нет мест
+            </p>
+      }
+      <button type="button" aria-pressed={isSelected} onClick={() => onSelect(course.id)} disabled={!course.available}>
         {isSelected ? 'Выбран' : 'Выбрать курс'}
       </button>
     </div>

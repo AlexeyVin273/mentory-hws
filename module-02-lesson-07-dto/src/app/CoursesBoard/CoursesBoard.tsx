@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import courses from '../courses.json'
-import type { Course } from '../course.types'
+import { isCourseDTO, type Course } from '../course.types'
 import CourseCard from '../CourseCard/CourseCard'
+import { toCourse } from '../utils/toCourse'
 import styles from './CoursesBoard.module.css'
 
-const catalog: Course[] = courses
+const catalog: Course[] = courses.filter(isCourseDTO).map(toCourse)
 
 export default function CoursesBoard() {
   const [selectedId, setSelectedId] = useState<string | null>(null)

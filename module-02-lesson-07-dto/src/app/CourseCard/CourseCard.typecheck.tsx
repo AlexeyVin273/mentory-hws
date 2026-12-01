@@ -4,9 +4,8 @@ import type { Course } from '../course.types'
 const course: Course = {
   id: 'sample-react',
   title: 'Учебный React',
-  category: 'frontend',
   seats: 10,
-  version: 1,
+  available: true
 }
 
 const onSelect = (id: string): void => {

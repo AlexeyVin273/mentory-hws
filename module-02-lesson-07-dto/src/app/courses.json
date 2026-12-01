@@ -1,6 +1,6 @@
 [
-  {"id":"react","title":"React-интерфейсы","category":"frontend","seats":12,"version":1},
-  {"id":"typescript","title":"Типизация данных","category":"frontend","seats":0,"version":1},
-  {"id":"next","title":"Серверный rendering","category":"fullstack","seats":8,"version":1},
-  {"id":"testing","title":"Проверка поведения UI","category":"quality","seats":5,"version":1}
+  {"course_id":"typescript","course_title":"Типизация данных","seats_available":0},
+  {"course_id":"react","course_title":"React-интерфейсы","seats_available":12},
+  {"course_id":"next","course_title":"Серверный rendering","seats_available":8},
+  {"course_id":"testing","course_title":"Проверка поведения UI","seats_available":5}
 ]
