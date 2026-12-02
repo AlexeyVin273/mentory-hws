@@ -1,7 +1,7 @@
-import { isCategory, categories, type Course } from '../course.types'
+import { isCategory, categories, type CourseDTO } from '../course.types'
 
-type ValidationResult =
-  | { ok: true; data: Course[] }
+export type ValidationResult =
+  | { ok: true; data: CourseDTO[] }
   | { ok: false; error: { path: string; message: string } }
 
 export function validateCourses(value: unknown): ValidationResult {
@@ -16,10 +16,10 @@ export function validateCourses(value: unknown): ValidationResult {
   }
 
   const items: unknown[] = value
-  const validatedCourses: Course[] = []
+  const validatedCourses: CourseDTO[] = []
 
-  for (const [index, course] of items.entries()) {
-    if (typeof course !== 'object' || course === null || Array.isArray(course)) {
+  for (const [index, courseDTO] of items.entries()) {
+    if (typeof courseDTO !== 'object' || courseDTO === null || Array.isArray(courseDTO)) {
       return {
         ok: false,
         error: {
@@ -29,62 +29,62 @@ export function validateCourses(value: unknown): ValidationResult {
       }
     }
 
-    if (!('id' in course) || typeof course.id !== 'string' || course.id.trim() === '') {
+    if (!('course_id' in courseDTO) || typeof courseDTO.course_id !== 'string' || courseDTO.course_id.trim() === '') {
       return {
         ok: false,
         error: {
-          path: `[${index}].id`,
-          message: 'id должен быть непустой строкой',
+          path: `[${index}].course_id`,
+          message: 'course_id должен быть непустой строкой',
         }
       }
     }
 
-    if (!('title' in course) || typeof course.title !== 'string' || course.title.trim() === '') {
+    if (!('course_title' in courseDTO) || typeof courseDTO.course_title !== 'string' || courseDTO.course_title.trim() === '') {
       return {
         ok: false,
         error: {
-          path: `[${index}].title`,
-          message: 'title должен быть непустой строкой',
+          path: `[${index}].course_title`,
+          message: 'course_title должен быть непустой строкой',
         }
       }
     }
 
-    if (!('category' in course) || !isCategory(course.category)) {
+    if (!('course_category' in courseDTO) || !isCategory(courseDTO.course_category)) {
       return {
         ok: false,
         error: {
-          path: `[${index}].category`,
-          message: `category может принимать только одно из следующих значений: ${categories.join(', ')}`,
+          path: `[${index}].course_category`,
+          message: `course_category может принимать только одно из следующих значений: ${categories.join(', ')}`,
         }
       }
     }
 
-    if (!('seats' in course) || typeof course.seats !== 'number' || !Number.isInteger(course.seats) || course.seats < 0) {
+    if (!('seats_available' in courseDTO) || typeof courseDTO.seats_available !== 'number' || !Number.isInteger(courseDTO.seats_available) || courseDTO.seats_available < 0) {
       return {
         ok: false,
         error: {
-          path: `[${index}].seats`,
-          message: 'seats должен быть целым числом от нуля',
+          path: `[${index}].seats_available`,
+          message: 'seats_available должен быть целым числом от нуля',
         }
       }
     }
 
-    if (!('version' in course) || typeof course.version !== 'number' || !Number.isInteger(course.version) || course.version <= 0) {
+    if (!('course_version' in courseDTO) || typeof courseDTO.course_version !== 'number' || !Number.isInteger(courseDTO.course_version) || courseDTO.course_version <= 0) {
       return {
         ok: false,
         error: {
-          path: `[${index}].version`,
-          message: 'version должен быть целым числом больше нуля',
+          path: `[${index}].course_version`,
+          message: 'course_version должен быть целым числом больше нуля',
         }
       }
     }
 
     validatedCourses.push({
-      id: course.id,
-      title: course.title,
-      category: course.category,
-      seats: course.seats,
-      version: course.version
+      course_id: courseDTO.course_id,
+      course_title: courseDTO.course_title,
+      course_category: courseDTO.course_category,
+      seats_available: courseDTO.seats_available,
+      course_version: courseDTO.course_version
     })
   }
 

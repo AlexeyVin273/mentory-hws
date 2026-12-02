@@ -8,6 +8,7 @@ export type Course = {
   category: CourseCategory
   seats: number
   version: number
+  available: boolean
 }
 
 export type CourseDraft = {
@@ -16,6 +17,14 @@ export type CourseDraft = {
 }
 
 export type CourseFormErrors = Partial<Record<keyof CourseDraft, string>>
+
+export type CourseDTO = {
+  course_id: string
+  course_title: string
+  course_category: CourseCategory
+  seats_available: number
+  course_version: number
+}
 
 const categorySet: ReadonlySet<string> = new Set(categories)
 

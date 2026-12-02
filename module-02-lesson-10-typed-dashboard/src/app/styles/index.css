@@ -7,3 +7,20 @@ body {
   padding: 24px;
   font-family: system-ui, sans-serif;
 }
+
+.panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dfe5dc;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 18px #273a2010;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+}

@@ -1,0 +1,6 @@
+[
+  {"course_id":"react","course_title":"React-интерфейсы","course_category":"frontend","seats_available":12,"course_version":1},
+  {"course_id":"typescript","course_title":"Типизация данных","course_category":"frontend","seats_available":0,"course_version":1},
+  {"course_id":"next","course_title":"Серверный rendering","course_category":"ml engeneering","seats_available":8,"course_version":1},
+  {"course_id":"testing","course_title":"Проверка поведения UI","course_category":"quality","seats_available":5,"course_version":1}
+]
