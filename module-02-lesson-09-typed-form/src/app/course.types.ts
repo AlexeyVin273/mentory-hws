@@ -10,6 +10,13 @@ export type Course = {
   version: number
 }
 
+export type CourseDraft = {
+  title: string
+  seats: string
+}
+
+export type CourseFormErrors = Partial<Record<keyof CourseDraft, string>>
+
 const categorySet: ReadonlySet<string> = new Set(categories)
 
 export function isCategory(value: unknown): value is CourseCategory {
