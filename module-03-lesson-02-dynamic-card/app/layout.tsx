@@ -3,7 +3,7 @@ import "./globals.css";
 import Header from "./widgets/Header/Header";
 
 export const metadata: Metadata = {
-  title: "01. Маршруты и общий layout"
+  title: "02. Динамическая карточка и состояния маршрута"
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

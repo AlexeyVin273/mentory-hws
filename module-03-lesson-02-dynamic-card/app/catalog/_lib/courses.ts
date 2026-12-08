@@ -1,0 +1,37 @@
+import { cookies } from 'next/headers'
+import courses from '../courses.json'
+
+export type Course = {
+  id: string
+  title: string
+  category: string
+  seats: number
+  version: number
+}
+
+export const getCourses = async (): Promise<Course[]> => {
+  return new Promise<Course[]>((resolve) => {
+    setTimeout(() => {
+      resolve(courses)
+    }, 800)
+  })
+}
+
+export const getCourseById = async (id: string): Promise<Course | undefined> => {
+  const course = courses.find(item => item.id === id)
+
+  if (!course) return undefined
+
+  const shouldFail = (await cookies()).get("course-error")?.value === '1'
+
+  return new Promise<Course>((resolve, reject) => {
+    setTimeout(() => {
+      if (shouldFail) {
+        reject(new Error("Искусственный сбой загрузки"))
+        return
+      }
+
+      resolve(course)
+    }, 800)
+  })
+}

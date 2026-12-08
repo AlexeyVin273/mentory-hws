@@ -7,12 +7,14 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
 const pagesBasePath = (process.env.PAGES_BASE_PATH ?? '').replace(/\/+$/, '');
 const lessonPattern = /^module-(\d+)-lesson-(\d+)-([a-zA-Z0-9-]+)$/;
+const excludedFromPages = new Set(['module-03-lesson-02-dynamic-card']);
 const escapeHtml = (text) => text.replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[char]));
 
 const lessons = (await readdir(root, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory() && lessonPattern.test(entry.name))
+  .filter((entry) => !excludedFromPages.has(entry.name))
   .map((entry) => {
     const [, module, lesson, slug] = entry.name.match(lessonPattern);
     return { directory: entry.name, module: Number(module), lesson: Number(lesson), title: slug.replaceAll('-', ' ') };

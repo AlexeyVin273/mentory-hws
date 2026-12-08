@@ -1,13 +1,18 @@
-import courses from './courses.json'
+import Link from 'next/link'
+import { getCourses } from './_lib/courses'
 
-export default function Catalog() {
+export default async function Catalog() {
+  const courses = await getCourses()
+
   return (
     <ul className="flex flex-col gap-4">
       {courses.map((course) => (
         <li key={course.id} className="flex flex-col gap-2">
-          <h2 className="text-lg font-semibold">{course.title}</h2>
-          <p className="text-gray-700">{course.category}</p>
-          <p className="text-gray-700">Места: {course.seats}</p>
+          <h2 className="text-lg font-semibold">
+            <Link href={`/catalog/${course.id}`} className="underline [:hover]:text-orange-400 transition">
+              {course.title}
+            </Link>
+          </h2>
         </li>
       ))}
     </ul>
