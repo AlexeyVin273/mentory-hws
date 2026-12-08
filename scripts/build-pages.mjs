@@ -5,6 +5,7 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
+const pagesBasePath = (process.env.PAGES_BASE_PATH ?? '').replace(/\/+$/, '');
 const lessonPattern = /^module-(\d+)-lesson-(\d+)-([a-zA-Z0-9-]+)$/;
 const escapeHtml = (text) => text.replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -25,14 +26,15 @@ for (const lesson of lessons) {
   const manifest = JSON.parse(await readFile(path.join(directory, 'package.json'), 'utf8'));
   if (!manifest.scripts?.build) throw new Error(`Missing build script: ${lesson.directory}`);
   await access(path.join(directory, 'package-lock.json'));
+  lesson.isNext = Boolean(manifest.dependencies?.next ?? manifest.devDependencies?.next);
 }
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 
-function npm(args, cwd) {
+function npm(args, cwd, env = process.env) {
   const result = spawnSync('npm', args, {
-    cwd, stdio: 'inherit', shell: process.platform === 'win32',
+    cwd, env, stdio: 'inherit', shell: process.platform === 'win32',
   });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`npm ${args.join(' ')} failed in ${cwd}`);
@@ -40,12 +42,20 @@ function npm(args, cwd) {
 
 for (const lesson of lessons) {
   const directory = path.join(root, lesson.directory);
+  const buildOutput = path.join(directory, lesson.isNext ? 'out' : 'dist');
   console.log(`\nBuilding ${lesson.directory}`);
   if (process.argv.includes('--install')) npm(['ci'], directory);
-  // Relative asset URLs work both under the repository URL and a custom domain.
-  npm(['run', 'build', '--', '--base=./'], directory);
-  await access(path.join(directory, 'dist', 'index.html'));
-  await cp(path.join(directory, 'dist'), path.join(output, lesson.directory), { recursive: true });
+  if (lesson.isNext) {
+    npm(['run', 'build'], directory, {
+      ...process.env,
+      NEXT_PAGES_BASE_PATH: `${pagesBasePath}/${lesson.directory}`,
+    });
+  } else {
+    // Relative asset URLs work both under the repository URL and a custom domain.
+    npm(['run', 'build', '--', '--base=./'], directory);
+  }
+  await access(path.join(buildOutput, 'index.html'));
+  await cp(buildOutput, path.join(output, lesson.directory), { recursive: true });
 }
 
 const modules = [...new Set(lessons.map((lesson) => lesson.module))];
