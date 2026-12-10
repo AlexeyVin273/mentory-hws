@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Categories, getCategories, getCourses } from './_lib/courses'
+import { getCategories, getCourses } from './_lib/courses'
 import { XIcon } from '@phosphor-icons/react/ssr';
 
 type Props = {
