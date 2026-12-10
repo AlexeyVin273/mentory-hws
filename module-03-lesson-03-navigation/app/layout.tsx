@@ -3,7 +3,7 @@ import "./globals.css";
 import Header from "./widgets/Header/Header";
 
 export const metadata: Metadata = {
-  title: "02. Динамическая карточка и состояния маршрута"
+  title: "03. Навигация, query и безопасный redirect"
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

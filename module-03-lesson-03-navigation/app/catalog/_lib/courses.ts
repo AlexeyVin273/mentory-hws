@@ -9,6 +9,14 @@ export type Course = {
   version: number
 }
 
+export type Categories = Record<Course['category'], string>
+
+const CategoriesDictionary: Categories = {
+  'frontend': 'Фронтенд',
+  'fullstack': 'Фуллстэк',
+  'quality': 'QA'
+}
+
 export const getCourses = async (): Promise<Course[]> => {
   return new Promise<Course[]>((resolve) => {
     setTimeout(() => {
@@ -34,4 +42,14 @@ export const getCourseById = async (id: string): Promise<Course | undefined> => 
       resolve(course)
     }, 800)
   })
+}
+
+export const getCategories = (): Categories => {
+  const categories: Categories = {}
+
+  for(const course of courses) {
+    categories[course.category] = CategoriesDictionary[course.category]
+  }
+
+  return categories
 }
