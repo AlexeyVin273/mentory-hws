@@ -3,7 +3,7 @@
 Использовать Node.js 24. Выполнить команды из корня репозитория.
 
 ```sh
-cd module-03-lesson-03-navigation
+cd module-03-lesson-04-metadata
 npm ci
 npm run dev
 ```

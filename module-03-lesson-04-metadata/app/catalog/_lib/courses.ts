@@ -26,7 +26,7 @@ export const getCourses = async (): Promise<Course[]> => {
 }
 
 export const getCourseById = async (id: string): Promise<Course | undefined> => {
-  const course = courses.find(item => item.id === id)
+  const course = findCourseById(id)
 
   if (!course) return undefined
 
@@ -52,4 +52,8 @@ export const getCategories = (): Categories => {
   }
 
   return categories
+}
+
+export const findCourseById = (id: string): Course | undefined => {
+  return courses.find(item => item.id === id)
 }

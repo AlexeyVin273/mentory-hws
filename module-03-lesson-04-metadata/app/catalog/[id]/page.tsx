@@ -1,8 +1,20 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getCourseById } from '../_lib/courses'
+import { findCourseById, getCourseById } from '../_lib/courses'
 
 type Props = {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata(
+  { params }: Props
+) : Promise<Metadata> {
+  const { id } = await params
+  const course = findCourseById(id)
+
+  return course ? {
+    title: course.title
+  } : {}
 }
 
 export default async function CatalogShow({ params }: Props) {

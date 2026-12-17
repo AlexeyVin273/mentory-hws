@@ -3,7 +3,11 @@ import "./globals.css";
 import Header from "./widgets/Header/Header";
 
 export const metadata: Metadata = {
-  title: "04. Metadata карточки курса"
+  title: {
+    default: 'Каталог курсов',
+    template: '%s | Каталог курсов'
+  },
+  description: "Учебный каталог курсов по веб-разработке и тестированию."
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
