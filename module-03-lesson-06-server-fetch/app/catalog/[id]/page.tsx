@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { findCourseById, getCourseById } from '../_lib/courses'
+import { getCourseById } from '../_lib/courses'
 import FavoriteButton from '../_components/FavoriteButton'
 
 type Props = {
@@ -11,7 +11,7 @@ export async function generateMetadata(
   { params }: Props
 ) : Promise<Metadata> {
   const { id } = await params
-  const course = findCourseById(id)
+  const course = await getCourseById(id)
 
   return course ? {
     title: course.title

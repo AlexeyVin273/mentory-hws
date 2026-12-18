@@ -1,15 +1,7 @@
-import { cookies } from 'next/headers'
-import courses from '../courses.json'
+import type { Course } from './course.types'
+import { validateCourses } from './validateCourses'
 
-export type Course = {
-  id: string
-  title: string
-  category: string
-  seats: number
-  version: number
-}
-
-export type Categories = Record<Course['category'], string>
+export type Categories = Partial<Record<Course['category'], string>>
 
 const CategoriesDictionary: Categories = {
   'frontend': 'Фронтенд',
@@ -18,33 +10,61 @@ const CategoriesDictionary: Categories = {
 }
 
 export const getCourses = async (): Promise<Course[]> => {
-  return new Promise<Course[]>((resolve) => {
-    setTimeout(() => {
-      resolve(courses)
-    }, 800)
+  const apiUrl = process.env.COURSE_API_URL
+
+  if (!apiUrl) {
+    throw new Error('Не задана переменная COURSE_API_URL')
+  }
+
+  const response = await fetch(new URL('/courses', apiUrl), {
+    cache: 'no-store'
   })
+
+  if (!response.ok) {
+    throw new Error(`Стенд вернул HTTP ${response.status}`)
+  }
+
+  const data: unknown = await response.json()
+
+  const result = validateCourses(data)
+
+  if (!result.ok) {
+    throw new Error(`${result.error.path}: ${result.error.message}`)
+  }
+
+  return result.data
 }
 
 export const getCourseById = async (id: string): Promise<Course | undefined> => {
-  const course = findCourseById(id)
+  const apiUrl = process.env.COURSE_API_URL
 
-  if (!course) return undefined
+  if (!apiUrl) {
+    throw new Error('Не задана переменная COURSE_API_URL')
+  }
 
-  const shouldFail = (await cookies()).get("course-error")?.value === '1'
-
-  return new Promise<Course>((resolve, reject) => {
-    setTimeout(() => {
-      if (shouldFail) {
-        reject(new Error("Искусственный сбой загрузки"))
-        return
-      }
-
-      resolve(course)
-    }, 800)
+  const response = await fetch(new URL(`/courses/${encodeURIComponent(id)}`, apiUrl), {
+    cache: 'no-store'
   })
+
+  if (response.status === 404) {
+    return undefined
+  }
+
+  if (!response.ok) {
+    throw new Error(`Стенд вернул HTTP ${response.status}`)
+  }
+
+  const data: unknown = await response.json()
+  const result = validateCourses([data])
+
+  if (!result.ok) {
+    throw new Error(`${result.error.path}: ${result.error.message}`)
+  }
+
+  return result.data[0]
 }
 
-export const getCategories = (): Categories => {
+export const getCategories = (courses: Course[]): Categories => {
   const categories: Categories = {}
 
   for(const course of courses) {
@@ -52,8 +72,4 @@ export const getCategories = (): Categories => {
   }
 
   return categories
-}
-
-export const findCourseById = (id: string): Course | undefined => {
-  return courses.find(item => item.id === id)
 }

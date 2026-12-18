@@ -14,7 +14,7 @@ export default async function Catalog({ searchParams }: Props) {
   const resetQuery = { ...query }
   delete resetQuery.category
 
-  const categories = getCategories()
+  const categories = getCategories(courses)
 
   const filteredCourses =
     typeof category === 'string' &&
@@ -28,34 +28,44 @@ export default async function Catalog({ searchParams }: Props) {
 
   return (
     <>
-      <ul className="flex flex-wrap gap-4">
-        {
-          Object.entries(categories).map(([categoryId, categoryName]) => (
-            <li key={categoryId}>
-              <Link href={{ pathname: '/catalog', query: { ...query, category: categoryId } }} className={categoryStyles}>
-                {categoryName}
-              </Link>
-            </li>
-          ))
-        }
-        <li>
-          <Link href={{ pathname: '/catalog', query: resetQuery }} className={resetStyles}>
-            <XIcon />
-            Сбросить
-          </Link>
-        </li>
-      </ul>
-      <ul className="flex flex-col gap-4 mt-8">
-        {filteredCourses.map((course) => (
-          <li key={course.id} className="flex flex-col gap-2">
-            <h2 className="text-lg font-semibold">
-              <Link href={`/catalog/${course.id}`} className="underline [:hover]:text-orange-400 transition">
-                {course.title}
-              </Link>
-            </h2>
+    {
+      Object.entries(categories).length > 0 && (
+        <ul className="flex flex-wrap gap-4 mb-8">
+          {
+            Object.entries(categories).map(([categoryId, categoryName]) => (
+              <li key={categoryId}>
+                <Link href={{ pathname: '/catalog', query: { ...query, category: categoryId } }} className={categoryStyles}>
+                  {categoryName}
+                </Link>
+              </li>
+            ))
+          }
+          <li>
+            <Link href={{ pathname: '/catalog', query: resetQuery }} className={resetStyles}>
+              <XIcon />
+              Сбросить
+            </Link>
           </li>
-        ))}
-      </ul>
+        </ul>
+      )
+    }
+    {
+      filteredCourses.length ? (
+        <ul className="flex flex-col gap-4">
+          {filteredCourses.map((course) => (
+            <li key={course.id} className="flex flex-col gap-2">
+              <h2 className="text-lg font-semibold">
+                <Link href={`/catalog/${course.id}`} className="underline [:hover]:text-orange-400 transition">
+                  {course.title}
+                </Link>
+              </h2>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="font-medium text-xl">Курсов нет</p>
+      )
+    }
     </>
   )
 }
