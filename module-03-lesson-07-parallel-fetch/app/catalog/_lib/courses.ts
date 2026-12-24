@@ -16,7 +16,11 @@ export const getCourses = async (): Promise<Course[]> => {
     throw new Error('Не задана переменная COURSE_API_URL')
   }
 
-  const response = await fetch(new URL('/courses', apiUrl), {
+  const url = new URL('/courses', apiUrl)
+
+  url.searchParams.set('delay', '700')
+
+  const response = await fetch(url, {
     cache: 'no-store'
   })
 
@@ -42,7 +46,11 @@ export const getCourseById = async (id: string): Promise<Course | undefined> => 
     throw new Error('Не задана переменная COURSE_API_URL')
   }
 
-  const response = await fetch(new URL(`/courses/${encodeURIComponent(id)}`, apiUrl), {
+  const url = new URL(`/courses/${encodeURIComponent(id)}`, apiUrl)
+
+  url.searchParams.set('delay', '700')
+
+  const response = await fetch(url, {
     cache: 'no-store'
   })
 

@@ -1,6 +1,6 @@
-# Запуск урока 06 модуля 03
+# Запуск урока 07 модуля 03
 
-Используйте Node.js 24. В проекте зафиксирован Next.js 16.5.1 с `cacheComponents: false`.
+Используйте Node.js 24.
 
 ## Локальный API
 
@@ -14,22 +14,20 @@ npm start
 
 ## Next.js
 
-Создайте `.env.local` в папке `module-03-lesson-06-server-fetch`.
+Создайте `.env.local` в папке `module-03-lesson-07-parallel-fetch`.
 
 ```env
 COURSE_API_URL=http://127.0.0.1:3001
 ```
 
-Эту переменную читает сервер Next.js.
-
 Во втором терминале из корня репозитория выполните команды для production-запуска.
 
 ```powershell
-cd module-03-lesson-06-server-fetch
+cd module-03-lesson-07-parallel-fetch
 npm ci
 npm run build
-npm run start -- --hostname 127.0.0.1
+npm run start -- --hostname 127.0.0.1 --port 3002
 ```
 
-Откройте [каталог](http://127.0.0.1:3000/catalog).
-Для разработки можно запустить `npm run dev -- --hostname 127.0.0.1`.
+Откройте каталог с [параллельной](http://127.0.0.1:3002/catalog?strategy=parallel)
+или [последовательной](http://127.0.0.1:3002/catalog?strategy=sequential) загрузкой.
