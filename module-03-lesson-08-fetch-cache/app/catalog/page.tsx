@@ -8,7 +8,7 @@ type Props = {
 }
 
 export default async function Catalog({ searchParams }: Props) {
-  const courses = await getCourses()
+  const courses = await getCourses('no-store')
   const query = await searchParams
   const { category } = query
   const resetQuery = { ...query }
@@ -28,6 +28,15 @@ export default async function Catalog({ searchParams }: Props) {
 
   return (
     <>
+    <div className="flex gap-4 mb-8">
+      <Link href="/catalog/no-store" prefetch={false} className="underline [:hover]:text-orange-400 transition">
+        Без кэширования
+      </Link>
+
+      <Link href="/catalog/revalidate" prefetch={false} className="underline [:hover]:text-orange-400 transition">
+        Кэширование на 10 секунд
+      </Link>
+    </div>
     {
       Object.entries(categories).length > 0 && (
         <ul className="flex flex-wrap gap-4 mb-8">
