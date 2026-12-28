@@ -1,8 +1,6 @@
 import type { Course } from './course.types'
 import { validateCourses } from './validateCourses'
 
-export type CacheStrategy = 'no-store' | 'revalidate'
-
 export type Categories = Partial<Record<Course['category'], string>>
 
 const CategoriesDictionary: Categories = {
@@ -11,19 +9,19 @@ const CategoriesDictionary: Categories = {
   'quality': 'QA'
 }
 
-export const getCourses = async (strategy: CacheStrategy): Promise<Course[]> => {
+export const getCourses = async (): Promise<Course[]> => {
   const apiUrl = process.env.COURSE_API_URL
 
   if (!apiUrl) {
     throw new Error('Не задана переменная COURSE_API_URL')
   }
 
-  const fetchConfig: RequestInit = strategy === 'no-store'
-    ? {
-      cache: 'no-store'
-    } : {
-      next: { revalidate: 10 }
+  const fetchConfig: RequestInit = {
+    cache: 'force-cache',
+    next: {
+      tags: ['courses']
     }
+  }
 
   const response = await fetch(new URL('/courses', apiUrl), fetchConfig)
 
