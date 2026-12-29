@@ -30,7 +30,7 @@ npm ci
 npm run build
 npm run start -- --hostname 127.0.0.1 --port 5173
 ```
-## Маршруты для проверки
 
-- [Без кэширования](http://127.0.0.1:5173/catalog/no-store)
-- [Ревалидация каждые 10 секунд](http://127.0.0.1:5173/catalog/revalidate)
+## Маршрут для проверки
+
+Откройте [`/live-catalog`](http://127.0.0.1:5173/live-catalog). При каждом запросе страницы Next.js получает список курсов со стенда через `GET /courses` с `cache: 'no-store'`.
