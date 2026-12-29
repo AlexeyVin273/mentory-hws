@@ -1,8 +1,19 @@
 import { notFound } from 'next/navigation'
-import { getCourseById } from '../_lib/courses'
+import { getCourseById, getCourses } from '../_lib/courses'
 
 type Props = {
   params: Promise<{ id: string }>
+}
+
+export const dynamic = 'error'
+export const dynamicParams = false
+
+export async function generateStaticParams() {
+  const courses = await getCourses()
+
+  return courses.map((course) => ({
+    id: course.id
+  }))
 }
 
 export default async function CatalogShow({ params }: Props) {

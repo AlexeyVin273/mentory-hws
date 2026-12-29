@@ -1,4 +1,3 @@
-import { cookies } from 'next/headers'
 import courses from '../courses.json'
 
 export type Course = {
@@ -10,11 +9,7 @@ export type Course = {
 }
 
 export const getCourses = async (): Promise<Course[]> => {
-  return new Promise<Course[]>((resolve) => {
-    setTimeout(() => {
-      resolve(courses)
-    }, 800)
-  })
+  return courses
 }
 
 export const getCourseById = async (id: string): Promise<Course | undefined> => {
@@ -22,16 +17,5 @@ export const getCourseById = async (id: string): Promise<Course | undefined> => 
 
   if (!course) return undefined
 
-  const shouldFail = (await cookies()).get("course-error")?.value === '1'
-
-  return new Promise<Course>((resolve, reject) => {
-    setTimeout(() => {
-      if (shouldFail) {
-        reject(new Error("Искусственный сбой загрузки"))
-        return
-      }
-
-      resolve(course)
-    }, 800)
-  })
+  return course
 }
